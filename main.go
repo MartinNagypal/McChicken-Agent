@@ -9,6 +9,7 @@ import (
 const src = "/mnt/serverData/mcDomiCreate/"
 
 func main() {
+	fmt.Print("starting...")
 	out, err := controller.Start(src)
 	if err != nil {
 		log.Fatal(err)
