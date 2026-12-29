@@ -1,0 +1,31 @@
+# Binaries
+/bin/
+/dist/
+*.exe
+*.test
+
+# Coverage & Profiling
+*.out
+*.prof
+
+# Go Workspace (nur lokal)
+go.work
+go.work.sum
+
+# Secrets & lokale Config
+.env
+.env.*
+!.env.example
+
+# Lokale Datenbanken
+*.db
+*.db-shm
+*.db-wal
+*.sqlite
+
+# GoLand
+.idea/
+*.iml
+
+# macOS
+.DS_Store
