@@ -10,7 +10,7 @@ const src = "/mnt/serverData/mcDomiCreate/"
 
 func main() {
 	fmt.Println("starting...")
-	out, err := controller.Stop(src)
+	out, err := controller.HandlePower(src, 0)
 	if err != nil {
 		log.Fatal(err)
 	}
