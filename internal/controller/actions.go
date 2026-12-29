@@ -8,3 +8,10 @@ func Start(src string) (string, error) {
 	out, err := cmd.CombinedOutput()
 	return string(out), err
 }
+
+func Stop(src string) (string, error) {
+	cmd := exec.Command("docker", "compose", "down")
+	cmd.Dir = src
+	out, err := cmd.CombinedOutput()
+	return string(out), err
+}
