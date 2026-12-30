@@ -10,7 +10,7 @@ const src = "/mnt/serverData/mcDomiCreate/"
 
 func main() {
 	args := os.Args[1:]
-	server := controller.NewServer(src)
+	server, _ := controller.NewServer(src)
 	fmt.Println(runCmd(args, server))
 }
 
@@ -26,6 +26,9 @@ func runCmd(args []string, server controller.Server) string {
 		return string(out)
 	} else if args[0] == "service" {
 		return server.GetServiceName()
+	} else if args[0] == "players" {
+		curr, maximum, _ := server.GetPlayerCount()
+		return fmt.Sprintf("current: %d \n max: %d \n", curr, maximum)
 	}
 	return "error"
 }

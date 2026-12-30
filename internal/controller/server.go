@@ -1,16 +1,21 @@
 package controller
 
+import "errors"
+
 type Server struct {
 	src     string
 	service string
 }
 
-func NewServer(src string) Server {
+func NewServer(src string) (Server, error) {
 	var new Server
 	new.src = src
-	service, _ := ReadServiceName(src)
+	service, err := ReadServiceName(src)
+	if err != nil {
+		return Server{}, errors.New("Failed to configure server. Check configuration again.")
+	}
 	new.service = service
-	return new
+	return new, nil
 }
 
 func (s Server) Start() (string, error) {
@@ -27,4 +32,10 @@ func (s Server) Restart() (string, error) {
 
 func (s Server) GetServiceName() string {
 	return s.service
+}
+
+//reading methods
+
+func (s Server) GetPlayerCount() (int, int, error) {
+	return ReadUserCount(s)
 }
