@@ -7,8 +7,8 @@ import (
 )
 
 func execute(src string, args ...string) (string, error) {
-	cmds := append([]string{"compose"}, args...)
-	cmd := exec.Command("docker", cmds...)
+	cmds := append([]string{"compose"}, args...) //appends given arguments to compose
+	cmd := exec.Command("docker", cmds...)       //run docker with given arguments
 	cmd.Dir = src
 	out, err := cmd.CombinedOutput()
 	if err != nil {

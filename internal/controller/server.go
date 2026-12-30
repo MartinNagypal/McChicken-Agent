@@ -8,6 +8,12 @@ type Server struct {
 func NewServer(src string) (Server, error) {
 	var new Server
 	new.src = src
+
+	//check if compose file exists
+	composeErr := CheckIfComposeExists(src)
+	if composeErr != nil {
+		return Server{}, composeErr
+	}
 	service, err := ReadServiceName(src)
 	if err != nil {
 		return Server{}, err
@@ -15,6 +21,8 @@ func NewServer(src string) (Server, error) {
 	new.service = service
 	return new, nil
 }
+
+//server methods
 
 func (s Server) Start() (string, error) {
 	return execute(s.src, "up", "-d")
