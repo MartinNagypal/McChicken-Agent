@@ -8,7 +8,7 @@ type Server struct {
 func NewServer(src string) Server {
 	var new Server
 	new.src = src
-	service, _ := ReadContainerName(src)
+	service, _ := ReadServiceName(src)
 	new.service = service
 	return new
 }
@@ -23,4 +23,8 @@ func (s Server) Stop() (string, error) {
 
 func (s Server) Restart() (string, error) {
 	return execute(s.src, "restart")
+}
+
+func (s Server) GetServiceName() string {
+	return s.service
 }

@@ -24,6 +24,8 @@ func runCmd(args []string, server controller.Server) string {
 	} else if args[0] == "restart" {
 		out, _ := server.Restart()
 		return string(out)
+	} else if args[0] == "service" {
+		return server.
 	}
 	return "error"
 }

@@ -2,7 +2,7 @@ package controller
 
 import "os/exec"
 
-func ReadContainerName(src string) (string, error) {
+func ReadServiceName(src string) (string, error) {
 	cmd := exec.Command("sh", "-c", "docker compose config --services | head -n 1")
 	cmd.Dir = src
 	out, err := cmd.Output()
