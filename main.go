@@ -3,12 +3,27 @@ package main
 import (
 	"fmt"
 	"mchicken_agent/internal/controller"
+	"os"
 )
 
 const src = "/mnt/serverData/mcDomiCreate/"
 
 func main() {
+	args := os.Args[1:]
 	server := controller.NewServer(src)
-	out, _ := server.Start()
-	fmt.Print(out)
+	fmt.Println(runCmd(args, server))
+}
+
+func runCmd(args []string, server controller.Server) string {
+	if args[0] == "start" {
+		out, _ := server.Start()
+		return string(out)
+	} else if args[0] == "stop" {
+		out, _ := server.Stop()
+		return string(out)
+	} else if args[0] == "restart" {
+		out, _ := server.Restart()
+		return string(out)
+	}
+	return "error"
 }
