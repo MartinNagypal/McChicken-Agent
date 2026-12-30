@@ -1,14 +1,18 @@
 package controller
 
 import (
+	"fmt"
 	"os/exec"
+	"strings"
 )
 
 func execute(src string, args ...string) (string, error) {
-	cmds := []string{"compose"}
-	cmds_args := append(cmds, args...)
-	cmd := exec.Command("docker", cmds_args...)
+	cmds := append([]string{"compose"}, args...)
+	cmd := exec.Command("docker", cmds...)
 	cmd.Dir = src
 	out, err := cmd.CombinedOutput()
-	return string(out), err
+	if err != nil {
+		return "", fmt.Errorf("%w: %s", err, strings.TrimSpace(string(out)))
+	}
+	return string(out), nil
 }

@@ -1,7 +1,5 @@
 package controller
 
-import "errors"
-
 type Server struct {
 	src     string
 	service string
@@ -12,7 +10,7 @@ func NewServer(src string) (Server, error) {
 	new.src = src
 	service, err := ReadServiceName(src)
 	if err != nil {
-		return Server{}, errors.New("Failed to configure server. Check configuration again.")
+		return Server{}, err
 	}
 	new.service = service
 	return new, nil
